@@ -52,7 +52,7 @@
           },
           "email": {
             "type": "string",
-            "example": "tvivek2021@gmail.com"
+            "example": ""
           },
           "organization": {
             "type": "string",
@@ -130,7 +130,7 @@
           "email": {
             "type": "string",
             "format": "email",
-            "example": "tvivek2021@gmail.com"
+            "example": ""
           },
           "organization": {
             "type": "string",
@@ -162,7 +162,7 @@
           "email": {
             "type": "string",
             "format": "email",
-            "example": "tvivek2021@gmail.com"
+            "example": ""
           },
           "password": {
             "type": "string",
@@ -225,7 +225,7 @@
           },
           "email": {
             "type": "string",
-            "example": "tvivek2021@gmail.com"
+            "example": ""
           },
           "organization": {
             "type": "string",
@@ -443,7 +443,7 @@
           },
           "email": {
             "type": "string",
-            "example": "tvivek2021@gmail.com"
+            "example": ""
           },
           "phone": {
             "type": "string",

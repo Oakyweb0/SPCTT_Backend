@@ -2512,8 +2512,8 @@ export const emailService = {
   /**
    * Send Abstract Submission Confirmation to User and Notification to Admin
    * - From: submit@spctt.org
-   * - Author Email CC: tvivek2021@gmail.com
-   * - Admin Email: submit@spctt.org (with CC: tvivek2021@gmail.com)
+   * - Author Email CC: 
+   * - Admin Email: submit@spctt.org (with CC: )
    */
   async sendAbstractSubmissionEmails({ abstract }) {
     if (!abstract) {
@@ -2532,7 +2532,7 @@ export const emailService = {
     const createdAt = abstract.created_at || new Date();
 
     const fromAddress = process.env.ABSTRACT_FROM || config.EMAIL.ABSTRACT_FROM || '"SPCTT 2027" <submit@spctt.org>';
-    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || 'tvivek2021@gmail.com';
+    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || '';
     const adminEmail = process.env.ABSTRACT_ADMIN_EMAIL || config.EMAIL.ABSTRACT_ADMIN_EMAIL || 'submit@spctt.org';
 
     const results = {
@@ -2617,7 +2617,7 @@ export const emailService = {
       }
     }
 
-    // 2. Send notification email to Admin at submit@spctt.org (with CC to tvivek2021@gmail.com)
+    // 2. Send notification email to Admin at submit@spctt.org (with CC to )
     const adminSubject = `[New Abstract Submission] ${abstractCode} - ${topic} (${recipientName})`;
     const adminHtml = generateAdminSubmissionNotificationHtml({
       name: recipientName,
@@ -2740,7 +2740,7 @@ export const emailService = {
 
     const fromAddress = process.env.ABSTRACT_FROM || config.EMAIL.ABSTRACT_FROM || config.EMAIL.DEFAULT_FROM || '"SPCTT 2027" <submit@spctt.org>';
     const adminEmail = process.env.ABSTRACT_ADMIN_EMAIL || config.EMAIL.ABSTRACT_ADMIN_EMAIL || 'submit@spctt.org';
-    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || 'tvivek2021@gmail.com';
+    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || '';
 
     let authorResult = { success: false };
     let adminResult = { success: false };
@@ -3093,7 +3093,7 @@ export const emailService = {
     }
 
     const fromAddress = process.env.REGISTRATION_FROM || config.EMAIL.REGISTRATION_FROM || config.EMAIL.DEFAULT_FROM || '"SPCTT 2027" <submit@spctt.org>';
-    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || 'tvivek2021@gmail.com';
+    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || '';
     const adminEmail = process.env.REGISTRATION_ADMIN_EMAIL || config.EMAIL.REGISTRATION_ADMIN_EMAIL || 'submit@spctt.org';
 
     const results = {
@@ -3316,7 +3316,7 @@ export const emailService = {
     const attemptedAt = new Date();
 
     const fromAddress = process.env.REGISTRATION_FROM || config.EMAIL.REGISTRATION_FROM || config.EMAIL.DEFAULT_FROM || '"SPCTT 2027" <submit@spctt.org>';
-    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || 'tvivek2021@gmail.com';
+    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || '';
     const adminEmail = process.env.REGISTRATION_ADMIN_EMAIL || config.EMAIL.REGISTRATION_ADMIN_EMAIL || 'submit@spctt.org';
 
     const results = {
@@ -3503,7 +3503,7 @@ export const emailService = {
     const refundedAt = payment?.updated_at || new Date();
 
     const fromAddress = process.env.REGISTRATION_FROM || config.EMAIL.REGISTRATION_FROM || config.EMAIL.DEFAULT_FROM || '"SPCTT 2027" <submit@spctt.org>';
-    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || 'tvivek2021@gmail.com';
+    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || '';
     const adminEmail = process.env.REGISTRATION_ADMIN_EMAIL || config.EMAIL.REGISTRATION_ADMIN_EMAIL || 'submit@spctt.org';
 
     const results = {
@@ -3688,7 +3688,7 @@ export const emailService = {
     const updatedAt = payment?.updated_at || new Date();
 
     const fromAddress = process.env.REGISTRATION_FROM || config.EMAIL.REGISTRATION_FROM || config.EMAIL.DEFAULT_FROM || '"SPCTT 2027" <submit@spctt.org>';
-    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || 'tvivek2021@gmail.com';
+    const ccAddress = process.env.EMAIL_CC_DEFAULT || config.EMAIL.CC_DEFAULT || '';
     const adminEmail = process.env.REGISTRATION_ADMIN_EMAIL || config.EMAIL.REGISTRATION_ADMIN_EMAIL || 'submit@spctt.org';
 
     const results = {

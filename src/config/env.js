@@ -90,7 +90,7 @@ export const config = {
     DEFAULT_FROM: process.env.SMTP_FROM || '"SPCTT 2027" <submit@spctt.org>',
     ABSTRACT_FROM: process.env.ABSTRACT_FROM || '"SPCTT 2027" <submit@spctt.org>',
     ABSTRACT_ADMIN_EMAIL: process.env.ABSTRACT_ADMIN_EMAIL || 'submit@spctt.org',
-    CC_DEFAULT: process.env.EMAIL_CC_DEFAULT || 'tvivek2021@gmail.com'
+    CC_DEFAULT: process.env.EMAIL_CC_DEFAULT || ''
   },
 
   LOG_LEVEL: process.env.LOG_LEVEL || 'info',
