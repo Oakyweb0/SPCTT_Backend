@@ -631,6 +631,76 @@
     }
   },
   "paths": {
+    "/api/visits/status": {
+      "get": {
+        "tags": ["Visit Registration"],
+        "summary": "Get visit registration status and categories",
+        "responses": {
+          "200": { "description": "Registration availability and active categories" }
+        }
+      },
+      "put": {
+        "tags": ["Visit Registration"],
+        "summary": "Open or close visit registration (Admin)",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["open"],
+                "properties": { "open": { "type": "boolean", "example": false } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Registration availability updated" },
+          "401": { "description": "Authentication required" },
+          "403": { "description": "Admin access required" }
+        }
+      }
+    },
+    "/api/visits": {
+      "post": {
+        "tags": ["Visit Registration"],
+        "summary": "Submit a visit registration",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "email", "phone", "institute", "date"],
+                "properties": {
+                  "name": { "type": "string", "example": "Aarav Sharma" },
+                  "email": { "type": "string", "format": "email", "example": "aarav@example.com" },
+                  "phone": { "type": "string", "example": "+919876543210" },
+                  "institute": { "type": "string", "example": "City Hospital" },
+                  "date": { "type": "string", "format": "date", "example": "2026-12-20" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Visit registration submitted" },
+          "403": { "description": "Registration is closed" },
+          "422": { "description": "Invalid or missing fields" }
+        }
+      },
+      "get": {
+        "tags": ["Visit Registration"],
+        "summary": "List visit registrations (Admin)",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Visit registration records" },
+          "401": { "description": "Authentication required" },
+          "403": { "description": "Admin access required" }
+        }
+      }
+    },
     "/api/auth/register": {
       "post": {
         "tags": [

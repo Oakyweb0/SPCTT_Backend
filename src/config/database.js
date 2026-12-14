@@ -77,6 +77,25 @@ export async function initDatabase() {
     try {
       const existingTables = await getExistingTables(pool, config.DB.NAME);
 
+      await pool.query(`CREATE TABLE IF NOT EXISTS \`visit_registrations\` (
+        \`id\` INT AUTO_INCREMENT PRIMARY KEY,
+        \`category\` VARCHAR(150) DEFAULT NULL,
+        \`name\` VARCHAR(150) NOT NULL,
+        \`email\` VARCHAR(150) NOT NULL,
+        \`phone\` VARCHAR(30) NOT NULL,
+        \`institute\` VARCHAR(255) NOT NULL,
+        \`visit_date\` DATE NOT NULL,
+        \`created_at\` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        INDEX (\`visit_date\`), INDEX (\`created_at\`)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+      await pool.query('ALTER TABLE `visit_registrations` MODIFY COLUMN `category` VARCHAR(150) DEFAULT NULL');
+      await pool.query(`CREATE TABLE IF NOT EXISTS \`app_settings\` (
+        \`setting_key\` VARCHAR(100) PRIMARY KEY,
+        \`setting_value\` VARCHAR(255) NOT NULL,
+        \`updated_at\` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+      await pool.query("INSERT IGNORE INTO `app_settings` (`setting_key`, `setting_value`) VALUES ('visit_registration_open', '1')");
+
       // 4. Create Users Table
       if (!existingTables.has('users')) {
         console.log("Table 'users' does not exist. Creating...");

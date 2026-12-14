@@ -14,6 +14,7 @@ import registrationRoutes from './routes/registration.routes.js';
 import paymentRoutes from './routes/payment.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import abstractRoutes from './routes/abstract.routes.js';
+import visitRoutes from './routes/visit.routes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -722,6 +723,9 @@ app.use('/admin', adminRoutes);
 
 app.use('/api/abstracts', abstractRoutes);
 app.use('/abstracts', abstractRoutes);
+
+app.use('/api/visits', visitRoutes);
+app.use('/visits', visitRoutes);
 
 // 5. Dynamic Root Discovery Endpoint (No hardcoded localhost)
 app.get('/', (req, res) => {
